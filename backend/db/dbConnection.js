@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { dbName } from "../const";
+import { dbName } from "../const.js";
 
 async function dbConnection(){
     try{
