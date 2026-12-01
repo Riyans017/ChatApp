@@ -10,7 +10,7 @@ import path from "path";
 import clerkWebhook from './webhooks/clerk.webhook.js'
 
 
-app.get('/api/webhook/clerk',express.raw({type:'application/json'},clerkWebhook))
+app.get('/api/webhook/clerk',express.raw({type:'application/json'}),clerkWebhook)
 
 app.use(cookieParser())
 configDotenv({
@@ -29,7 +29,6 @@ const publicDir = path.join(process.cwd(),'public')
 
 if(fs.existsSync(publicDir)){
     app.use(express.static(publicDir))
-
     app.get('/{*any}',(req,res,next)=>{
         res.sendFile(path.join(publicDir,'index.html'),(err)=>err &&next(err))
     })

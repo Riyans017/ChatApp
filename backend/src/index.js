@@ -16,6 +16,8 @@ dbConnection().then(()=>{
     console.log('Error occured while connecting to the database')
 })
 
+if(process.env.NODE_ENV === 'production') job.start()
+
 
 
 export {app}
