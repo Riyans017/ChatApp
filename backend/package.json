@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node --watch src/index.js" ,
     "build":"rm -rf dist  && cp -R  src dist",
-    "start":"dist src/index.js"
+    "start":"node src/index.js"
   },
   "keywords": [],
   "author": "",
