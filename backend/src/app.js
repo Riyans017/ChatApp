@@ -7,7 +7,10 @@ import { clerkMiddleware } from '@clerk/express'
 import cors from 'cors'
 import fs from 'fs'
 import path from "path";
+import clerkWebhook from './webhooks/clerk.webhook.js'
 
+
+app.get('/api/webhook/clerk',express.raw({type:'application/json'},clerkWebhook))
 
 app.use(cookieParser())
 configDotenv({
@@ -21,6 +24,8 @@ app.use(express.static(path.join(__dirname,'public')))
 
 
 const publicDir = path.join(process.cwd(),'public')
+
+
 
 if(fs.existsSync(publicDir)){
     app.use(express.static(publicDir))
